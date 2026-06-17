@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HolyCarp's World! 🐟</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Global & Theme Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #bfe3f7 0%, #eef7fc 100%);
+            color: #2c5270;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Falling Fish Animation --- */
+        .ocean {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .falling-fish {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Navigation Bar --- */
+        nav {
+            background-color: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        nav button {
+            background: none;
+            border: 2px solid transparent;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #4a7c9f;
+            cursor: pointer;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover {
+            color: #1d4361;
+            background-color: rgba(191, 227, 247, 0.4);
+        }
+
+        nav button.active {
+            background-color: #4a7c9f;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(74, 124, 159, 0.3);
+        }
+
+        /* --- Content Container --- */
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page {
+            display: none; /* Hidden by default */
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active-page {
+            display: block; /* Show active page */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Typography & Elements --- */
+        h1 {
+            font-size: 2.2rem;
+            color: #1d4361;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            color: #8cbcdb;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .about-section h2 {
+            font-size: 1.6rem;
+            color: #245275;
+            margin-bottom: 15px;
+        }
+
+        /* --- Shoutout Section --- */
+        .shoutout-box {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px dashed #8cbcdb;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .shoutout-box h3 {
+            color: #1d4361;
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+
+        /* --- Socials List --- */
+        .socials-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .socials-list li {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .socials-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(74, 124, 159, 0.15);
+        }
+
+        .socials-list a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: #2c5270;
+            font-size: 1.3rem;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .socials-list img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ocean" id="ocean"></div>
+
+    <nav>
+        <button id="btn-home" class="active" onclick="switchPage('home')">About Me/Home</button>
+        <button id="btn-socials" onclick="switchPage('socials')">Socials</button>
+    </nav>
+
+    <div class="container">
+
+        <div id="page-home" class="page active-page">
+            <h1>HolyCarp’s Introduction ! ! ! ⋆˚꩜｡</h1>
+            <div class="subtitle">Glub glub ! ! ! 🐟</div>
+            
+            <p>I am <strong>@TheHolyCarp</strong> and welcome to my about me page! 𐔌՞ ܸ.ˬ.ܸ՞𐦯</p>
+            <p>I hope I interest you a WHOOOOLEEEE LOT !</p>
+            <p>⤷ ゛This page has my socials, a special thanks to my two very best friends who motivate me every day and give me bright ideas ˎˊ˗ ‼️</p>
+            
+            <div class="divider">────୨ৎ────</div>
+            
+            <div class="about-section">
+                <h2>About Me:</h2>
+                <p>My nickname <em>IRL</em> is Catie, but I prefer being called <strong>CARP</strong> ! ! !</p>
+                <p>My birthday is 12/17 :D ୭ ᵎᵎ 🧁</p>
+                <p>✮⋆˙ I enjoy drawing when it comes to it ( i h a t e i t ) ❤️‍🩹</p>
+                <p>I play Roblox mainly for content. But I am willing to play anything as long as I have the money for it > I have $0 😭</p>
+                <p>I love Genshin and Honkai: Star Rail and one fish. The CARP ! ! !</p>
+            </div>
+
+            <div class="shoutout-box">
+                <h3>Special Shoutout! 🌟</h3>
+                <p style="margin: 0; font-size: 1.2rem;">Thank you so much to <strong>ThatKawaiiWaifu</strong> and <strong>Mar</strong>! You guys motivate me everyday and make me so happy and that is what keeps me motivated. I love y'all! ☺</p>
+            </div>
+        </div>
+
+        <div id="page-socials" class="page">
+            <h1>My Socials ⋆˚꩜｡</h1>
+            <p style="text-align: center; margin-bottom: 25px;">Come check out my profiles and say hi! 🐟</p>
+            
+            <ul class="socials-list">
+                <li>
+                    <a href="https://youtube.com/@the_holycarp?si=gjsOB9AloSRfoYR0" target="_blank">
+                        <img src="https://static.vecteezy.com/system/resources/thumbnails/018/930/688/small_2x/youtube-logo-youtube-icon-transparent-free-png.png" alt="YouTube">
+                        YouTube
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/theh.olycarp?igsh=MTB0Z3p6M2F0cXBlOA%3D%3D&utm_source=qr" target="_blank">
+                        <img src="https://static.vecteezy.com/system/resources/previews/018/930/415/original/instagram-logo-instagram-icon-transparent-free-png.png" alt="Instagram">
+                        Instagram
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.tiktok.com/@the_holycarp?_r=1&_t=ZT-97IYMsnaDbp:" target="_blank">
+                        <img src="https://static.vecteezy.com/system/resources/previews/042/127/139/large_2x/square-tiktok-logo-on-a-transparent-background-free-png.png" alt="TikTok">
+                        TikTok
+                    </a>
+                </li>
+                <li>
+                    <a href="https://pin.it/5qKpXyj2y" target="_blank">
+                        <img src="https://pngimg.com/uploads/pinterest/pinterest_PNG66.png" alt="Pinterest">
+                        Pinterest
+                    </a>
+                </li>
+                <li>
+                    <a href="https://discord.gg/ctgvxVFZkK" target="_blank">
+                        <img src="https://freelogopng.com/images/all_img/1691730767discord-logo-transparent.png" alt="Discord">
+                        Discord
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab switching logic
+        function switchPage(pageName) {
+            // Remove active classes
+            document.getElementById('page-home').classList.remove('active-page');
+            document.getElementById('page-socials').classList.remove('active-page');
+            document.getElementById('btn-home').classList.remove('active');
+            document.getElementById('btn-socials').classList.remove('active');
+            
+            // Add active classes to the selected target
+            if(pageName === 'home') {
+                document.getElementById('page-home').classList.add('active-page');
+                document.getElementById('btn-home').classList.add('active');
+            } else if(pageName === 'socials') {
+                document.getElementById('page-socials').classList.add('active-page');
+                document.getElementById('btn-socials').classList.add('active');
+            }
+        }
+
+        // Dynamically generate the animated falling fish background
+        const ocean = document.getElementById('ocean');
+        const fishCount = 20; // Number of fish running at once
+
+        for (let i = 0; i < fishCount; i++) {
+            const fish = document.createElement('div');
+            fish.classList.add('falling-fish');
+            fish.textContent = '🐟';
+            
+            // Randomize starting positions and animation properties
+            fish.style.left = Math.random() * 100 + 'vw';
+            fish.style.animationDuration = (Math.random() * 5 + 5) + 's'; // Between 5s and 10s
+            fish.style.animationDelay = (Math.random() * -10) + 's'; // Negative delay so they start immediately
+            fish.style.fontSize = (Math.random() * 15 + 15) + 'px'; // Varied sizes
+            
+            ocean.appendChild(fish);
+        }
+    </script>
+</body>
+</html>
